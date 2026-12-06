@@ -1,0 +1,6 @@
+{
+  "name": "StadiaCraft 3D",
+  "description": "Interactive 3D stadium ticket booking platform, drag-and-drop stadium designer, and embeddable WebGL SDK.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
