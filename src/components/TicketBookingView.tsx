@@ -198,7 +198,6 @@ export function TicketBookingView({
 
   return (
     <div className="relative w-full h-full bg-[#0B0F17] overflow-hidden select-none">
-      {/* Unobstructed 3D Stadium Viewport */}
       <StadiumCanvas
         ref={canvasRef}
         config={config}
@@ -209,7 +208,6 @@ export function TicketBookingView({
         onSeatViewChange={setSeatViewActive}
       />
 
-      {/* Top-Left Event Header Card (Solid dark surface, no backdrop-blur over WebGL) */}
       <div className="absolute top-4 left-4 z-10 max-w-md bg-[#111722]/95 border border-white/10 rounded-lg px-4 py-3 shadow-lg">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
@@ -244,7 +242,6 @@ export function TicketBookingView({
         </div>
       </div>
 
-      {/* Top-Center Sightline View Banner when inspecting from a seat */}
       {seatViewActive && (
         <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-3 bg-[#111722]/95 border border-amber-400/50 rounded-lg px-4 py-2 shadow-lg">
           <Eye className="w-4 h-4 text-amber-400 shrink-0" />
@@ -262,7 +259,6 @@ export function TicketBookingView({
         </div>
       )}
 
-      {/* Top-Right Compact Cart Button */}
       {!hideCheckout && (
         <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
           <button
@@ -284,7 +280,6 @@ export function TicketBookingView({
         </div>
       )}
 
-      {/* Floating Cursor Tooltip on 3D Hover */}
       {hoverInfo && (hoverInfo.seat || hoverInfo.sectionName) && !drawerOpen && (
         <div
           className="pointer-events-none fixed z-30 bg-[#0B0F17]/95 border border-white/15 rounded-lg px-3 py-2 text-xs shadow-xl"
@@ -313,7 +308,7 @@ export function TicketBookingView({
                     hoverInfo.seat.occupied ? 'text-rose-400' : 'text-emerald-400'
                   }
                 >
-                  {hoverInfo.seat.occupied ? 'Sold' : 'Available — Click to select'}
+                  {hoverInfo.seat.occupied ? 'Sold' : 'Available'}
                 </span>
               </div>
             </div>
@@ -322,13 +317,11 @@ export function TicketBookingView({
               <div className="font-semibold text-white">
                 {hoverInfo.sectionName} ({hoverInfo.sectionCode})
               </div>
-              <div className="text-slate-400">Click to zoom into section seats</div>
             </div>
           )}
         </div>
       )}
 
-      {/* Collapsible Bottom Control Dock */}
       <div
         className={`fixed bottom-4 left-1/2 -translate-x-1/2 z-10 w-[min(940px,94vw)] transition-transform duration-200 ${
           dockCollapsed ? 'translate-y-[calc(100%+20px)]' : 'translate-y-0'
@@ -355,7 +348,6 @@ export function TicketBookingView({
         </div>
 
         <div className="bg-[#111722]/95 border border-white/10 rounded-xl px-4 py-2.5 shadow-2xl flex flex-wrap items-center justify-between gap-3">
-          {/* Camera Angles */}
           <div className="flex items-center gap-1">
             <Compass className="w-3.5 h-3.5 text-slate-400 mr-1" />
             {(
@@ -377,7 +369,6 @@ export function TicketBookingView({
             ))}
           </div>
 
-          {/* Tier Price Filters */}
           <div className="flex items-center gap-1 bg-[#0B0F17] border border-white/10 rounded-lg p-0.5">
             <button
               type="button"
@@ -414,7 +405,6 @@ export function TicketBookingView({
             })}
           </div>
 
-          {/* Section Jump & Auto-Best Pair */}
           <div className="flex items-center gap-2">
             <select
               defaultValue=""
@@ -449,7 +439,6 @@ export function TicketBookingView({
         </div>
       </div>
 
-      {/* Collapsed Dock Restore Button */}
       {dockCollapsed && (
         <button
           type="button"
@@ -461,15 +450,11 @@ export function TicketBookingView({
         </button>
       )}
 
-      {/* Slide-Over Selected Tickets & Checkout Drawer */}
       {drawerOpen && (
         <aside className="absolute top-0 right-0 bottom-0 z-20 w-96 max-w-full bg-[#111722] border-l border-white/10 flex flex-col shadow-2xl">
           <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
             <div>
               <h3 className="text-base font-semibold text-white">Your Tickets</h3>
-              <p className="text-xs text-slate-400">
-                Click any seat in 3D to add or remove
-              </p>
             </div>
             <button
               type="button"
@@ -521,10 +506,7 @@ export function TicketBookingView({
               </div>
             ) : selectedSeats.length === 0 ? (
               <div className="py-12 text-center space-y-3">
-                <p className="text-sm text-slate-300 font-medium">No seats selected yet</p>
-                <p className="text-xs text-slate-400 max-w-xs mx-auto">
-                  Click a stadium section to zoom in, then click any available 3D seat to reserve it or preview its sightline.
-                </p>
+                <p className="text-sm text-slate-300 font-medium">No seats selected</p>
                 <button
                   type="button"
                   onClick={handleFindBestPair}

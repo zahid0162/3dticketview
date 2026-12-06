@@ -235,7 +235,6 @@ export function AdminBuilder({
 
   return (
     <div className="flex flex-col h-full w-full bg-[#0B0F17] text-slate-100 overflow-hidden">
-      {/* Workspace Sub-Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-b border-white/10 bg-[#111722] shrink-0">
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex items-center gap-1 p-1 bg-[#0B0F17] border border-white/10 rounded-lg">
@@ -394,9 +393,7 @@ export function AdminBuilder({
         </div>
       </div>
 
-      {/* Main 3-Column Builder Area */}
       <div className="flex-1 flex min-h-0 overflow-hidden">
-        {/* Left Sidebar: Drag-and-Drop Palette & Venue Architecture */}
         <aside className="w-72 border-r border-white/10 bg-[#111722] flex flex-col shrink-0 min-h-0">
           <div className="flex border-b border-white/10 p-1.5 gap-1 shrink-0">
             <button
@@ -427,12 +424,9 @@ export function AdminBuilder({
             {leftTab === 'palette' ? (
               <>
                 <div>
-                  <h3 className="text-xs font-semibold text-slate-300 mb-1">
+                  <h3 className="text-xs font-semibold text-slate-300 mb-3">
                     Section Palette
                   </h3>
-                  <p className="text-[11px] text-slate-400 mb-3">
-                    Drag a block onto the blueprint canvas or click + to place.
-                  </p>
                   <div className="space-y-2">
                     {SECTION_TEMPLATES.map((tpl) => {
                       const catColor = config.categories[tpl.category]?.color ?? '#38BDF8';
@@ -479,7 +473,6 @@ export function AdminBuilder({
                   </div>
                 </div>
 
-                {/* All Sections Quick List */}
                 <div className="pt-3 border-t border-white/10">
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="text-xs font-semibold text-slate-300">
@@ -681,7 +674,6 @@ export function AdminBuilder({
           </div>
         </aside>
 
-        {/* Center Canvas Viewport: 2D Blueprint + Live 3D Stadium */}
         <main className="flex-1 flex min-w-0 min-h-0 relative">
           {(viewLayout === 'split' || viewLayout === 'blueprint') && (
             <div
@@ -709,14 +701,10 @@ export function AdminBuilder({
                 config={config}
                 onSectionClick={(secId) => setSelectedSectionId(secId)}
               />
-              <div className="pointer-events-none absolute top-3 left-3 bg-[#0B0F17]/85 border border-white/10 rounded-md px-3 py-1.5 text-[11px] text-slate-300">
-                Live 3D Preview · Drag to orbit · Scroll to zoom
-              </div>
             </div>
           )}
         </main>
 
-        {/* Right Inspector: Section Geometry & Row Capacity Configurator */}
         <aside className="w-80 border-l border-white/10 bg-[#111722] overflow-y-auto p-4 shrink-0">
           {selectedSection ? (
             <div className="space-y-4">
@@ -757,7 +745,6 @@ export function AdminBuilder({
                 </div>
               </div>
 
-              {/* Identity */}
               <div className="grid grid-cols-3 gap-2">
                 <div className="col-span-2">
                   <label className="block text-[11px] text-slate-400 mb-1">
@@ -785,7 +772,6 @@ export function AdminBuilder({
                 </div>
               </div>
 
-              {/* Tier & Price Category */}
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-[11px] text-slate-400 mb-1">
@@ -828,7 +814,6 @@ export function AdminBuilder({
                 </div>
               </div>
 
-              {/* Row & Seat Capacity Controls */}
               <div className="pt-3 border-t border-white/10 space-y-3">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200">
                   <Layers className="w-3.5 h-3.5 text-amber-400" />
@@ -924,7 +909,6 @@ export function AdminBuilder({
                 </div>
               </div>
 
-              {/* 3D Architectural Dimensions */}
               <div className="pt-3 border-t border-white/10 space-y-3">
                 <div className="text-xs font-semibold text-slate-200">
                   3D Geometry & Sightline Rake
@@ -1059,12 +1043,9 @@ export function AdminBuilder({
           ) : (
             <div className="space-y-4">
               <div>
-                <h3 className="text-sm font-semibold text-white mb-1">
+                <h3 className="text-sm font-semibold text-white">
                   Ticket Categories & Pricing
                 </h3>
-                <p className="text-xs text-slate-400">
-                  Click any section on the blueprint or 3D view to customize its rows, seat capacity, and geometry.
-                </p>
               </div>
 
               <div className="space-y-2.5">

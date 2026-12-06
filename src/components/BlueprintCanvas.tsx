@@ -335,10 +335,8 @@ export function BlueprintCanvas({
           </pattern>
         </defs>
 
-        {/* CAD Blueprint Grid */}
         <rect x={VIEW_MIN_X} y={VIEW_MIN_Z} width={VIEW_W} height={VIEW_H} fill="url(#majorGrid)" />
 
-        {/* Stadium Shape Guide Ring */}
         {config.shape === 'rectangle' ? (
           <rect
             x={-68}
@@ -364,7 +362,6 @@ export function BlueprintCanvas({
           />
         )}
 
-        {/* Center Playing Surface / Stage */}
         <g pointerEvents="none">
           <rect
             x={-fieldW / 2}
@@ -469,7 +466,6 @@ export function BlueprintCanvas({
           )}
         </g>
 
-        {/* Stadium Sections */}
         {config.sections.map((sec) => {
           const isSelected = sec.id === selectedSectionId;
           const catColor = sec.color || config.categories[sec.category]?.color || '#38BDF8';
@@ -521,7 +517,6 @@ export function BlueprintCanvas({
                 strokeWidth={isSelected ? 0.65 : 0.38}
               />
 
-              {/* Front direction indicator (points toward field -Z) */}
               <line
                 x1={-hw * 0.45}
                 y1={frontMidZ + sag * 0.35}
@@ -532,7 +527,6 @@ export function BlueprintCanvas({
                 strokeWidth="0.45"
               />
 
-              {/* Row lines preview */}
               {Array.from({ length: Math.min(6, sec.rows) }).map((_, rIdx) => {
                 const f = (rIdx + 1) / (Math.min(6, sec.rows) + 1);
                 const rz = -hd + f * sec.depth + sag * 0.2;
@@ -549,7 +543,6 @@ export function BlueprintCanvas({
                 );
               })}
 
-              {/* Section Code & Capacity Label */}
               <text
                 x={0}
                 y={0.2}
@@ -572,10 +565,8 @@ export function BlueprintCanvas({
                 {sec.rows}×{sec.seatsPerRow} ({cap})
               </text>
 
-              {/* Interactive Handles when selected */}
               {isSelected && (
                 <>
-                  {/* Rotate Handle ahead of front edge */}
                   <line
                     x1={0}
                     y1={frontMidZ}
@@ -597,7 +588,6 @@ export function BlueprintCanvas({
                       setDrag({ kind: 'rotate', sectionId: sec.id });
                     }}
                   />
-                  {/* Corner Resize Handle */}
                   <rect
                     x={hw - 1.3}
                     y={hd - 1.3}
@@ -624,7 +614,6 @@ export function BlueprintCanvas({
           );
         })}
 
-        {/* Active Draw-Section Marquee */}
         {drag?.kind === 'draw' && (
           <rect
             x={Math.min(drag.startX, drag.currX)}
@@ -639,23 +628,13 @@ export function BlueprintCanvas({
         )}
       </svg>
 
-      {/* Drop hint overlay */}
       {isDragOver && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <div className="rounded-lg bg-[#0B0F17]/90 border border-amber-400/50 px-4 py-2 text-xs font-medium text-amber-200">
-            Drop section onto stadium blueprint
+            Drop Section
           </div>
         </div>
       )}
-
-      {/* Subtle Bottom Helper Strip */}
-      <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-3 text-[11px] text-slate-400 bg-[#0B0F17]/85 border border-white/10 rounded-md px-3 py-1.5">
-        <span>
-          {toolMode === 'draw'
-            ? 'Click and drag around the pitch to draw a new section'
-            : 'Drag sections to reposition · Drag blue corner to resize · Drag gold handle to rotate'}
-        </span>
-      </div>
     </div>
   );
 }

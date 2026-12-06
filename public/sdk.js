@@ -1,8 +1,3 @@
-/**
- * StadiaCraft 3D — Lightweight Public Embed Wrapper SDK
- * Keeps all 3D engine & builder source private on your Cloudflare Pages host
- * while giving external developers clean JS methods over postMessage.
- */
 (function (global) {
   'use strict';
 

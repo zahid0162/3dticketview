@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AdminBuilder } from './components/AdminBuilder';
-import { EmbedDocsView } from './components/EmbedDocsView';
 import { StadiumCanvasHandle } from './components/StadiumCanvas';
 import { TicketBookingView } from './components/TicketBookingView';
 import {
@@ -20,7 +19,7 @@ import {
   StadiumShape,
 } from './types/stadium';
 
-type AppPage = 'booking' | 'admin' | 'embed';
+type AppPage = 'booking' | 'admin';
 
 export default function App() {
   const [stadiums, setStadiums] = useState<StadiumConfig[]>(() => loadSavedStadiums());
@@ -33,7 +32,6 @@ export default function App() {
   const [embedConfig, setEmbedConfig] = useState<StadiumConfig | null>(null);
   const viewerHandleRef = useRef<StadiumCanvasHandle | null>(null);
 
-  // Detect URL embed mode: ?embed=viewer or ?embed=admin
   const embedParams = useMemo(() => {
     if (typeof window === 'undefined') {
       return { mode: null, stadiumId: null, hideCheckout: false };
@@ -50,7 +48,6 @@ export default function App() {
     registerGlobalStadiumSDK();
   }, []);
 
-  // Bidirectional postMessage bridge for iframe embeds (sdk.js)
   useEffect(() => {
     if (!embedParams.mode) return;
 
@@ -150,7 +147,6 @@ export default function App() {
     setPage('admin');
   };
 
-  // Pure Iframe Embed Mode (Zero Chrome)
   if (embedParams.mode === 'viewer') {
     return (
       <div className="h-screen w-screen overflow-hidden bg-[#0B0F17]">
@@ -197,9 +193,7 @@ export default function App() {
 
   return (
     <div className="flex flex-col h-screen w-screen overflow-hidden bg-[#0B0F17] text-[#F3F6FB]">
-      {/* Strict 3-Zone Top Bar Contract */}
       <header className="flex items-center justify-between gap-8 px-6 py-3 border-b border-white/10 bg-[#0E141F] shrink-0">
-        {/* Zone 1: Single text wordmark */}
         <button
           type="button"
           onClick={() => setPage('booking')}
@@ -208,7 +202,6 @@ export default function App() {
           StadiaCraft
         </button>
 
-        {/* Zone 2: Clean single-line text links */}
         <nav className="flex items-center gap-6 text-sm font-medium">
           <button
             type="button"
@@ -234,17 +227,6 @@ export default function App() {
           </button>
           <button
             type="button"
-            onClick={() => setPage('embed')}
-            className={`whitespace-nowrap shrink-0 pb-0.5 border-b-2 transition-colors ${
-              page === 'embed'
-                ? 'text-white border-amber-400'
-                : 'text-slate-400 border-transparent hover:text-slate-100'
-            }`}
-          >
-            Embed SDK
-          </button>
-          <button
-            type="button"
             onClick={() => setShowNewModal(true)}
             className="whitespace-nowrap shrink-0 pb-0.5 border-b-2 border-transparent text-slate-400 hover:text-slate-100 transition-colors"
           >
@@ -252,7 +234,6 @@ export default function App() {
           </button>
         </nav>
 
-        {/* Zone 3: 1 primary CTA */}
         <div className="flex items-center shrink-0">
           {page === 'admin' ? (
             <button
@@ -277,7 +258,6 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Page Content */}
       <div className="flex-1 min-h-0 overflow-hidden">
         {page === 'booking' && (
           <TicketBookingView
@@ -296,11 +276,8 @@ export default function App() {
             onPreviewBooking={() => setPage('booking')}
           />
         )}
-
-        {page === 'embed' && <EmbedDocsView activeConfig={activeStadium} />}
       </div>
 
-      {/* Create New Custom Stadium Modal */}
       {showNewModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
           <form
