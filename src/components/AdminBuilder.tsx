@@ -52,9 +52,10 @@ const SHAPES: { id: StadiumShape; label: string }[] = [
 
 const EVENTS: { id: EventType; label: string }[] = [
   { id: 'football', label: 'Football Pitch' },
+  { id: 'cricket', label: 'Cricket Oval' },
   { id: 'basketball', label: 'Basketball Court' },
   { id: 'concert', label: 'Concert Stage' },
-  { id: 'baseball', label: 'Baseball / Oval' },
+  { id: 'baseball', label: 'Baseball Diamond' },
 ];
 
 const ROOFS: { id: RoofType; label: string }[] = [

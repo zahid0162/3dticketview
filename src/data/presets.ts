@@ -445,6 +445,27 @@ export const STADIUM_PRESETS: StadiumConfig[] = [
     occupiedSeats: [],
     updatedAt: '2026-12-05T20:00:00Z',
   },
+  {
+    id: 'preset-cricket-oval',
+    name: 'Sovereign Cricket Ground',
+    venueLocation: 'Melbourne · Yarra Park',
+    eventTitle: 'Test Championship Day-Night Finale',
+    eventDate: 'Sat, Feb 14 · 14:30',
+    currency: 'USD',
+    shape: 'oval',
+    eventType: 'cricket',
+    roofType: 'cantilever',
+    lightingMode: 'daylight',
+    fieldScale: 1,
+    categories: {
+      ...DEFAULT_CATEGORIES,
+      vip: { label: 'Members Pavilion', color: '#F59E0B', price: 320 },
+      premium: { label: 'Boundary Club', color: '#10B981', price: 175 },
+    },
+    sections: generateBowlSections('oval', 'cricket'),
+    occupiedSeats: [],
+    updatedAt: '2026-12-06T00:25:00Z',
+  },
 ];
 
 const STORAGE_KEY = 'stadiacraft_stadiums_v1';

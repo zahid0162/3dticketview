@@ -12,7 +12,7 @@
   - **First-Person Sightline Preview**: Buyers can preview the 3D view directly from any selected seat looking toward center field or stage.
   - Camera presets (`overview`, `sideline`, `endzone`, `topdown`), price-tier filtering, "Best 2 Seats" finder, and slide-over reservation drawer.
 - **Admin Drag-and-Drop Stadium Builder (`mountAdmin` / `?embed=admin`)**
-  - Choose stadium shell shapes (`oval`, `rectangle`, `horseshoe`, `octagon`, `amphitheater`), center surface (`football`, `basketball`, `concert`, `baseball`), roof style, and lighting (`night-floodlight`, `daylight`, `sunset`).
+  - Choose stadium shell shapes (`oval`, `rectangle`, `horseshoe`, `octagon`, `amphitheater`), center surface (`football`, `cricket`, `basketball`, `concert`, `baseball`), roof style, and lighting (`night-floodlight`, `daylight`, `sunset`).
   - Interactive 2D CAD Blueprint canvas: drag & drop section templates, draw custom sections directly around the field, move/resize/rotate sections with live 3D synchronization.
   - Configure per-section rows, seats per row (row capacity), upper-row fan-out taper, walkway aisles, arc curvature, base elevation, rake slope angle, and ticket pricing.
   - JSON export/import and `localStorage` persistence for standalone testing.
@@ -288,7 +288,7 @@ Mounts the interactive 3D ticket booking view inside any DOM selector or `HTMLEl
 
 ### Helper Methods
 
-- `Stadium3D.createStadium(shape, eventType, name): StadiumConfig` — Generates a ready-to-edit stadium configuration for any shape (`'oval' | 'rectangle' | 'horseshoe' | 'octagon' | 'amphitheater'`) and surface (`'football' | 'basketball' | 'concert' | 'baseball'`).
+- `Stadium3D.createStadium(shape, eventType, name): StadiumConfig` — Generates a ready-to-edit stadium configuration for any shape (`'oval' | 'rectangle' | 'horseshoe' | 'octagon' | 'amphitheater'`) and surface (`'football' | 'cricket' | 'basketball' | 'concert' | 'baseball'`).
 - `Stadium3D.getPresets(): StadiumConfig[]` — Returns copies of the built-in stadium presets.
 
 ---
@@ -351,7 +351,7 @@ interface StadiumConfig {
   eventDate: string;
   currency: string; // e.g. "USD", "EUR", "GBP"
   shape: 'oval' | 'rectangle' | 'horseshoe' | 'octagon' | 'amphitheater';
-  eventType: 'football' | 'basketball' | 'concert' | 'baseball';
+  eventType: 'football' | 'cricket' | 'basketball' | 'concert' | 'baseball';
   roofType: 'none' | 'cantilever' | 'bowl-halo' | 'partial';
   lightingMode: 'night-floodlight' | 'daylight' | 'sunset';
   fieldScale: number;

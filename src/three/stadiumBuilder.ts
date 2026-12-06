@@ -318,6 +318,46 @@ function buildFieldCenterpiece(
     });
 
     group.add(mainStage, runway, bStage, headerBeam, screenBackdrop);
+  } else if (config.eventType === 'cricket') {
+    // 3D Wooden Wickets (Stumps + Bails) at both ends of the central pitch
+    const stumpMat = trackDisposable(
+      new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.45, metalness: 0.08 })
+    );
+    const bailMat = trackDisposable(
+      new THREE.MeshStandardMaterial({ color: 0xfef08a, roughness: 0.35, metalness: 0.1 })
+    );
+    const stumpGeo = trackDisposable(new THREE.CylinderGeometry(0.045, 0.045, 0.95, 8));
+    const bailGeo = trackDisposable(new THREE.CylinderGeometry(0.025, 0.025, 0.34, 6));
+
+    [-1, 1].forEach((dir) => {
+      const wx = dir * (fieldW * 0.072);
+      [-0.14, 0, 0.14].forEach((wz) => {
+        const stump = new THREE.Mesh(stumpGeo, stumpMat);
+        stump.position.set(wx, 0.5, wz);
+        stump.castShadow = true;
+        group.add(stump);
+      });
+      const bail = new THREE.Mesh(bailGeo, bailMat);
+      bail.rotation.x = Math.PI / 2;
+      bail.position.set(wx, 0.98, 0);
+      group.add(bail);
+    });
+
+    // Raised perimeter Toblerone / LED boundary cushions around the oval
+    const cushionMat = trackDisposable(
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5, metalness: 0.15 })
+    );
+    const cushionGeo = trackDisposable(new THREE.BoxGeometry(2.2, 0.32, 0.36));
+    const cushionCount = 36;
+    for (let i = 0; i < cushionCount; i++) {
+      const ang = (i / cushionCount) * Math.PI * 2;
+      const cx = Math.cos(ang) * (fieldW * 0.445);
+      const cz = Math.sin(ang) * (fieldD * 0.43);
+      const cushion = new THREE.Mesh(cushionGeo, cushionMat);
+      cushion.position.set(cx, 0.18, cz);
+      cushion.rotation.y = -ang + Math.PI / 2;
+      group.add(cushion);
+    }
   }
 
   return group;

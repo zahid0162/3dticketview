@@ -353,9 +353,10 @@ export default function App() {
                 {(
                   [
                     ['football', 'Football Pitch'],
+                    ['cricket', 'Cricket Oval'],
                     ['basketball', 'Basketball Court'],
                     ['concert', 'Concert Stage'],
-                    ['baseball', 'Baseball / Oval'],
+                    ['baseball', 'Baseball Diamond'],
                   ] as [EventType, string][]
                 ).map(([id, label]) => (
                   <button

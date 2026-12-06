@@ -5,7 +5,7 @@ export type StadiumShape =
   | 'octagon'
   | 'amphitheater';
 
-export type EventType = 'football' | 'basketball' | 'concert' | 'baseball';
+export type EventType = 'football' | 'basketball' | 'concert' | 'cricket' | 'baseball';
 
 export type RoofType = 'none' | 'cantilever' | 'bowl-halo' | 'partial';
 

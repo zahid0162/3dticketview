@@ -371,7 +371,7 @@ export function BlueprintCanvas({
             y={-fieldD / 2}
             width={fieldW}
             height={fieldD}
-            rx={config.eventType === 'baseball' ? 14 : 1.5}
+            rx={config.eventType === 'baseball' || config.eventType === 'cricket' ? 18 : 1.5}
             fill={
               config.eventType === 'basketball'
                 ? 'rgba(180, 120, 62, 0.35)'
@@ -382,6 +382,38 @@ export function BlueprintCanvas({
             stroke="rgba(226, 232, 240, 0.38)"
             strokeWidth="0.4"
           />
+          {config.eventType === 'cricket' && (
+            <>
+              <ellipse
+                cx={0}
+                cy={0}
+                rx={fieldW * 0.45}
+                ry={fieldD * 0.43}
+                fill="none"
+                stroke="rgba(248,250,252,0.5)"
+                strokeWidth="0.35"
+              />
+              <ellipse
+                cx={0}
+                cy={0}
+                rx={fieldW * 0.25}
+                ry={fieldD * 0.25}
+                fill="none"
+                stroke="rgba(248,250,252,0.35)"
+                strokeWidth="0.28"
+                strokeDasharray="1.5 1.2"
+              />
+              <rect
+                x={-6}
+                y={-1.4}
+                width={12}
+                height={2.8}
+                fill="rgba(201, 168, 117, 0.75)"
+                stroke="rgba(248,250,252,0.5)"
+                strokeWidth="0.2"
+              />
+            </>
+          )}
           {config.eventType === 'football' && (
             <>
               <line

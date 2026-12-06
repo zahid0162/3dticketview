@@ -185,8 +185,80 @@ export function createFieldTexture(
     ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
     ctx.lineWidth = 3;
     ctx.strokeRect(120, 90, canvas.width - 240, canvas.height - 180);
+  } else if (eventType === 'cricket') {
+    // Mowed concentric / radial cricket outfield
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    ctx.fillStyle = '#18542A';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Alternating mowed grass bands
+    const stripes = 18;
+    const sw = canvas.width / stripes;
+    for (let i = 0; i < stripes; i++) {
+      ctx.fillStyle = i % 2 === 0 ? '#1F6C36' : '#257B3E';
+      ctx.fillRect(i * sw, 0, sw + 1, canvas.height);
+    }
+
+    // Oval boundary rope
+    ctx.strokeStyle = 'rgba(248, 250, 252, 0.94)';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, 455, 275, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 30-yard inner fielding restriction oval (dashed)
+    ctx.save();
+    ctx.setLineDash([14, 10]);
+    ctx.strokeStyle = 'rgba(248, 250, 252, 0.78)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, 245, 155, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // Central cricket square (adjacent pitch strips)
+    ctx.fillStyle = '#338849';
+    ctx.fillRect(cx - 88, cy - 64, 176, 128);
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.lineWidth = 1;
+    for (let py = cy - 52; py <= cy + 52; py += 26) {
+      ctx.beginPath();
+      ctx.moveTo(cx - 88, py);
+      ctx.lineTo(cx + 88, py);
+      ctx.stroke();
+    }
+
+    // Main rolled clay batting pitch
+    ctx.fillStyle = '#C9A875';
+    ctx.fillRect(cx - 86, cy - 15, 172, 30);
+
+    // Popping, bowling, and return creases
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+    ctx.lineWidth = 2.5;
+    [-1, 1].forEach((dir) => {
+      const bx = cx + dir * 72;
+      const px = cx + dir * 60;
+      // Bowling crease
+      ctx.beginPath();
+      ctx.moveTo(bx, cy - 13);
+      ctx.lineTo(bx, cy + 13);
+      ctx.stroke();
+      // Popping crease
+      ctx.beginPath();
+      ctx.moveTo(px, cy - 17);
+      ctx.lineTo(px, cy + 17);
+      ctx.stroke();
+      // Return creases
+      ctx.beginPath();
+      ctx.moveTo(bx + dir * 8, cy - 13);
+      ctx.lineTo(px, cy - 13);
+      ctx.moveTo(bx + dir * 8, cy + 13);
+      ctx.lineTo(px, cy + 13);
+      ctx.stroke();
+    });
   } else {
-    // Baseball / Cricket Oval
+    // Baseball Diamond / Oval
     const grad = ctx.createRadialGradient(
       canvas.width / 2,
       canvas.height / 2,
