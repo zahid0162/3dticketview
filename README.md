@@ -91,7 +91,6 @@ This repository is already configured for private-code hosting on Cloudflare Pag
 
 - `vite.config.ts`: Disables production source maps (`sourcemap: false`) and splits Three.js into a cached vendor chunk.
 - `public/_headers`: Configures `Content-Security-Policy: frame-ancestors *;` (restrict this to client domains in production), CORS headers for `/sdk.js`, and immutable caching for `/assets/*`.
-- `public/_redirects`: Adds `/* /index.html 200` SPA fallback routing.
 - `public/sdk.js`: Lightweight public wrapper script that gives external developers clean JS methods (`Stadium3D.mountViewer`, `Stadium3D.mountAdmin`, `focusSection`, `setConfig`, etc.) while keeping 100% of your 3D engine and builder code private inside the Cloudflare Pages iframe.
 
 > **Security Tip:** In `public/_headers`, replace `*` in `Content-Security-Policy: frame-ancestors *;` with your authorized customer domains (e.g., `Content-Security-Policy: frame-ancestors 'self' https://tickets.client.com;`).
