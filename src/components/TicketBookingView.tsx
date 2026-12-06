@@ -32,6 +32,7 @@ interface TicketBookingViewProps {
   onSeatSelectionChange?: (seats: SelectedSeat[]) => void;
   onBookingComplete?: (summary: BookingSummary, updatedConfig: StadiumConfig) => void;
   embedded?: boolean;
+  hideCheckout?: boolean;
   /** External imperative ref bridge for Embed SDK */
   externalHandleRef?: React.MutableRefObject<StadiumCanvasHandle | null>;
 }
@@ -43,6 +44,7 @@ export function TicketBookingView({
   onSeatSelectionChange,
   onBookingComplete,
   embedded = false,
+  hideCheckout = false,
   externalHandleRef,
 }: TicketBookingViewProps) {
   const canvasRef = useRef<StadiumCanvasHandle | null>(null);
@@ -261,24 +263,26 @@ export function TicketBookingView({
       )}
 
       {/* Top-Right Compact Cart Button */}
-      <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setDrawerOpen((o) => !o)}
-          className="flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-[#111722]/95 hover:bg-[#192233] border border-white/15 text-sm font-medium text-white shadow-lg transition-colors whitespace-nowrap"
-        >
-          <ShoppingBag className="w-4 h-4 text-amber-400" />
-          <span>Tickets</span>
-          <span className="font-mono-tabular text-xs px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-semibold">
-            {selectedSeats.length}
-          </span>
-          {selectedSeats.length > 0 && (
-            <span className="font-mono-tabular text-xs text-slate-300">
-              {formatCurrency(subtotal, config.currency)}
+      {!hideCheckout && (
+        <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setDrawerOpen((o) => !o)}
+            className="flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-[#111722]/95 hover:bg-[#192233] border border-white/15 text-sm font-medium text-white shadow-lg transition-colors whitespace-nowrap"
+          >
+            <ShoppingBag className="w-4 h-4 text-amber-400" />
+            <span>Tickets</span>
+            <span className="font-mono-tabular text-xs px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-semibold">
+              {selectedSeats.length}
             </span>
-          )}
-        </button>
-      </div>
+            {selectedSeats.length > 0 && (
+              <span className="font-mono-tabular text-xs text-slate-300">
+                {formatCurrency(subtotal, config.currency)}
+              </span>
+            )}
+          </button>
+        </div>
+      )}
 
       {/* Floating Cursor Tooltip on 3D Hover */}
       {hoverInfo && (hoverInfo.seat || hoverInfo.sectionName) && !drawerOpen && (

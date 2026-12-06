@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AdminBuilder } from './components/AdminBuilder';
 import { EmbedDocsView } from './components/EmbedDocsView';
+import { StadiumCanvasHandle } from './components/StadiumCanvas';
 import { TicketBookingView } from './components/TicketBookingView';
 import {
   DEFAULT_CATEGORIES,
@@ -29,14 +30,19 @@ export default function App() {
   const [newName, setNewName] = useState('Horizon Grand Arena');
   const [newShape, setNewShape] = useState<StadiumShape>('oval');
   const [newEvent, setNewEvent] = useState<EventType>('football');
+  const [embedConfig, setEmbedConfig] = useState<StadiumConfig | null>(null);
+  const viewerHandleRef = useRef<StadiumCanvasHandle | null>(null);
 
   // Detect URL embed mode: ?embed=viewer or ?embed=admin
   const embedParams = useMemo(() => {
-    if (typeof window === 'undefined') return { mode: null, stadiumId: null };
+    if (typeof window === 'undefined') {
+      return { mode: null, stadiumId: null, hideCheckout: false };
+    }
     const sp = new URLSearchParams(window.location.search);
     return {
       mode: sp.get('embed') as 'viewer' | 'admin' | null,
       stadiumId: sp.get('stadiumId'),
+      hideCheckout: sp.get('hideCheckout') === '1',
     };
   }, []);
 
@@ -44,10 +50,38 @@ export default function App() {
     registerGlobalStadiumSDK();
   }, []);
 
+  // Bidirectional postMessage bridge for iframe embeds (sdk.js)
+  useEffect(() => {
+    if (!embedParams.mode) return;
+
+    const onMessage = (event: MessageEvent) => {
+      const data = event.data;
+      if (!data || typeof data !== 'object') return;
+      if (data.type === 'STADIUM3D_SET_CONFIG' && data.config) {
+        setEmbedConfig(data.config as StadiumConfig);
+      } else if (data.type === 'STADIUM3D_FOCUS_SECTION' && data.sectionId) {
+        viewerHandleRef.current?.focusSection(String(data.sectionId));
+      } else if (data.type === 'STADIUM3D_SET_CAMERA' && data.preset) {
+        viewerHandleRef.current?.setCameraPreset(data.preset);
+      } else if (data.type === 'STADIUM3D_PREVIEW_SEAT' && data.seat) {
+        viewerHandleRef.current?.previewFromSeat(data.seat);
+      } else if (data.type === 'STADIUM3D_EXIT_SEAT_VIEW') {
+        viewerHandleRef.current?.exitSeatView();
+      }
+    };
+
+    window.addEventListener('message', onMessage);
+    if (window.parent !== window) {
+      window.parent.postMessage({ type: 'STADIUM3D_READY', mode: embedParams.mode }, '*');
+    }
+    return () => window.removeEventListener('message', onMessage);
+  }, [embedParams.mode]);
+
   const activeStadium = useMemo(() => {
+    if (embedParams.mode && embedConfig) return embedConfig;
     const targetId = embedParams.stadiumId || activeId;
     return stadiums.find((s) => s.id === targetId) ?? stadiums[0];
-  }, [stadiums, activeId, embedParams.stadiumId]);
+  }, [stadiums, activeId, embedParams.stadiumId, embedParams.mode, embedConfig]);
 
   const handleSelectStadium = (id: string) => {
     setActiveId(id);
@@ -123,12 +157,17 @@ export default function App() {
         <TicketBookingView
           config={activeStadium}
           embedded
+          hideCheckout={embedParams.hideCheckout}
+          externalHandleRef={viewerHandleRef}
           onSeatSelectionChange={(seats) => {
             if (window.parent !== window) {
               window.parent.postMessage({ type: 'STADIUM3D_SEAT_SELECT', seats }, '*');
             }
           }}
-          onBookingComplete={handleBookingComplete}
+          onBookingComplete={(summary, updatedConfig) => {
+            setEmbedConfig(updatedConfig);
+            handleBookingComplete(summary, updatedConfig);
+          }}
         />
       </div>
     );
@@ -141,12 +180,16 @@ export default function App() {
           config={activeStadium}
           embedded
           onChange={(next) => {
+            setEmbedConfig(next);
             handleUpdateDraft(next);
             if (window.parent !== window) {
               window.parent.postMessage({ type: 'STADIUM3D_CHANGE', config: next }, '*');
             }
           }}
-          onSave={handleSaveStadium}
+          onSave={(saved) => {
+            setEmbedConfig(saved);
+            handleSaveStadium(saved);
+          }}
         />
       </div>
     );

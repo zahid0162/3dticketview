@@ -142,30 +142,26 @@ export function EmbedDocsView({ activeConfig }: EmbedDocsViewProps) {
   // admin.destroy();
 </script>`;
 
-  const iframeSnippet = `<!-- Embeddable in ANY HTML/CSS page via iframe + postMessage -->
-<iframe
-  id="stadia-frame"
-  src="${origin}/?embed=viewer&stadiumId=${activeConfig.id}"
-  style="width: 100%; height: 680px; border: 1px solid #1e293b; border-radius: 12px;"
-  allow="webgl"
-></iframe>
+  const iframeSnippet = `<!-- Private-Host Embed via sdk.js (works in any HTML/CSS page) -->
+<div id="stadia-booking" style="width: 100%; height: 680px;"></div>
 
-<!-- Or embed the Admin Drag-and-Drop Stadium Builder: -->
-<iframe
-  src="${origin}/?embed=admin&stadiumId=${activeConfig.id}"
-  style="width: 100%; height: 780px; border: 1px solid #1e293b; border-radius: 12px;"
-  allow="webgl"
-></iframe>
-
+<script src="${origin}/sdk.js"></script>
 <script>
-  window.addEventListener('message', (event) => {
-    if (event.data?.type === 'STADIUM3D_SEAT_SELECT') {
-      console.log('Seats selected:', event.data.seats);
-    }
-    if (event.data?.type === 'STADIUM3D_SAVE') {
-      console.log('Admin saved stadium:', event.data.config);
+  // Keeps all 3D source private on your Cloudflare Pages host
+  const viewer = window.Stadium3D.mountViewer('#stadia-booking', {
+    hideCheckout: false, // set true to use your own Stripe/cart drawer
+    config: yourSavedStadiumConfig,
+    onSeatSelect: (seats) => {
+      console.log('Selected seats:', seats);
+    },
+    onBookingComplete: (summary, updatedConfig) => {
+      console.log('Booking confirmed:', summary);
     }
   });
+
+  // Programmatic iframe controls:
+  // viewer.focusSection('${activeConfig.sections[0]?.id ?? 'sec-l-0'}');
+  // viewer.setCameraPreset('sideline');
 </script>`;
 
   const activeCode =
